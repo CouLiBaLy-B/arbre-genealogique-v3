@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Person {
+  id          String   @id @default(uuid())
+  firstName   String
+  lastName    String
+  birthDate   String?
+  deathDate   String?
+  birthPlace  String?
+  deathPlace  String?
+  gender      String   @default("UNKNOWN")
+  biography   String?
+  profession  String?
+  photoUrl    String?
+  isPrivate   Boolean  @default(false)
+  photos      Json     @default("[]")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  relationsFrom Relation[] @relation("PersonFrom")
+  relationsTo   Relation[] @relation("PersonTo")
+  events        FamilyEvent[]
+}
+
+model Relation {
+  id                 String   @id @default(uuid())
+  type               String
+  from               String
+  to                 String
+  parentRelationType String?
+  marriageDate       String?
+  divorceDate        String?
+  unionStatus        String?
+  createdAt          DateTime @default(now())
+  personFrom Person @relation("PersonFrom", fields: [from], references: [id], onDelete: Cascade)
+  personTo   Person @relation("PersonTo", fields: [to], references: [id], onDelete: Cascade)
+}
+
+model FamilyEvent {
+  id          String   @id @default(uuid())
+  personId    String
+  type        String
+  date        String?
+  place       String?
+  description String
+  createdAt   DateTime @default(now())
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+}
