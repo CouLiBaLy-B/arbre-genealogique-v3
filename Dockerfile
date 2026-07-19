@@ -1,8 +1,11 @@
+# Build du frontend (SPA) puis service statique via nginx.
 FROM node:22-alpine AS builder
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci
+COPY package.json ./
+RUN npm install
 COPY . .
+# En production, l'API est servie sur la même origine (/api) via le proxy nginx.
+ENV VITE_API_URL=""
 RUN npm run build
 
 FROM nginx:alpine

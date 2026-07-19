@@ -1,5 +1,23 @@
+# Dépendances
 node_modules/
+
+# Build
 dist/
+build/
+*.tsbuildinfo
+
+# Tests / couverture
+coverage/
+
+# Environnement
 .env
-*.local
 .env.local
+.env.*.local
+*.local
+
+# Prisma (client généré)
+server/prisma/generated/
+
+# Logs & divers
+*.log
+.DS_Store
