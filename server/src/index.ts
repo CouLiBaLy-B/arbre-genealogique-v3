@@ -6,6 +6,5 @@ import { buildApp } from './app.js';
 const app = buildApp();
 
 app.listen(env.PORT, () => {
-  // eslint-disable-next-line no-console
   console.log(`🌳 API arbre généalogique — http://localhost:${env.PORT}`);
 });

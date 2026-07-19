@@ -76,9 +76,7 @@ export const getSpouseRelation = (
   relations: Relation[],
   id: string,
 ): Relation | undefined =>
-  relations.find(
-    (r) => r.type === 'SPOUSE' && (r.from === id || r.to === id),
-  );
+  relations.find((r) => r.type === 'SPOUSE' && (r.from === id || r.to === id));
 
 export const getSiblings = (relations: Relation[], id: string): string[] => {
   const parents = getParents(relations, id);
@@ -126,9 +124,7 @@ export const getDescendantIds = (
 
 // ─── Libellés lisibles ────────────────────────────────────────
 
-export const parentRelationShortLabel = (
-  type?: ParentRelationType,
-): string => {
+export const parentRelationShortLabel = (type?: ParentRelationType): string => {
   switch (type) {
     case 'ADOPTIVE':
       return 'Adoptif';

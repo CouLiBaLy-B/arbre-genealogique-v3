@@ -50,7 +50,10 @@ relationRouter.delete(
   '/:id',
   asyncHandler(async (req, res) => {
     const relation = await prisma.relation.findFirst({
-      where: { id: req.params.id as string, treeId: req.params.treeId as string },
+      where: {
+        id: req.params.id as string,
+        treeId: req.params.treeId as string,
+      },
     });
     if (!relation) {
       throw notFound('Relation introuvable.', 'RELATION_NOT_FOUND');

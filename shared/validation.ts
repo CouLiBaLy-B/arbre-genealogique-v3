@@ -28,11 +28,7 @@ const displayName = (persons: Person[], id: string): string => {
 };
 
 /** Deux personnes partagent-elles un lien de sang (ascendance commune) ? */
-function areBloodRelated(
-  a: string,
-  b: string,
-  relations: Relation[],
-): boolean {
+function areBloodRelated(a: string, b: string, relations: Relation[]): boolean {
   if (a === b) return true;
   const aAnc = getAncestorIds(relations, a);
   const bAnc = getAncestorIds(relations, b);
@@ -112,7 +108,10 @@ export function validateRelation(
     const childBirth = year(toPerson.birthDate);
     if (parentBirth !== null && childBirth !== null) {
       if (parentBirth >= childBirth) {
-        return { valid: false, error: "Le parent doit être né avant l'enfant." };
+        return {
+          valid: false,
+          error: "Le parent doit être né avant l'enfant.",
+        };
       }
       if (childBirth - parentBirth < MIN_PARENT_CHILD_GAP) {
         return {
@@ -122,7 +121,11 @@ export function validateRelation(
       }
     }
     const parentDeath = year(fromPerson.deathDate);
-    if (parentDeath !== null && childBirth !== null && parentDeath < childBirth - 1) {
+    if (
+      parentDeath !== null &&
+      childBirth !== null &&
+      parentDeath < childBirth - 1
+    ) {
       return { valid: false, error: 'Parent décédé avant la naissance.' };
     }
   }
@@ -186,7 +189,9 @@ export function validatePersonDates(
 }
 
 /** Valide les champs d'un formulaire personne (création/édition). */
-export function validatePersonForm(subject: Partial<Person>): ValidationError[] {
+export function validatePersonForm(
+  subject: Partial<Person>,
+): ValidationError[] {
   const errors: ValidationError[] = [];
   const now = new Date();
 

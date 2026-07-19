@@ -33,11 +33,12 @@ export function errorHandler(
     err instanceof Prisma.PrismaClientKnownRequestError &&
     err.code === 'P2025'
   ) {
-    res.status(404).json({ error: 'Ressource introuvable.', code: 'NOT_FOUND' });
+    res
+      .status(404)
+      .json({ error: 'Ressource introuvable.', code: 'NOT_FOUND' });
     return;
   }
 
-  // eslint-disable-next-line no-console
   console.error('Erreur non gérée :', err);
   res.status(500).json({ error: 'Internal server error' });
 }

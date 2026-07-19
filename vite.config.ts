@@ -18,4 +18,15 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Découpage des grosses dépendances pour alléger le bundle initial.
+        manualChunks: {
+          antd: ['antd', '@ant-design/icons'],
+          xyflow: ['@xyflow/react'],
+        },
+      },
+    },
+  },
 });

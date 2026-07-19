@@ -7,18 +7,9 @@ export type Gender = 'MALE' | 'FEMALE' | 'UNKNOWN';
 export type RelationType = 'PARENT_CHILD' | 'SPOUSE';
 export type ParentRelationType = 'BIOLOGICAL' | 'ADOPTIVE' | 'STEP' | 'UNKNOWN';
 export type UnionStatus =
-  | 'MARRIED'
-  | 'PARTNERSHIP'
-  | 'DIVORCED'
-  | 'SEPARATED'
-  | 'UNKNOWN';
+  'MARRIED' | 'PARTNERSHIP' | 'DIVORCED' | 'SEPARATED' | 'UNKNOWN';
 export type EventType =
-  | 'BIRTH'
-  | 'DEATH'
-  | 'MARRIAGE'
-  | 'DIVORCE'
-  | 'ADOPTION'
-  | 'OTHER';
+  'BIRTH' | 'DEATH' | 'MARRIAGE' | 'DIVORCE' | 'ADOPTION' | 'OTHER';
 
 export interface PhotoItem {
   id: string;

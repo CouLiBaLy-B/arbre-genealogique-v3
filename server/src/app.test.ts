@@ -56,9 +56,11 @@ describe('Authentification', () => {
 
   it('rejette un e-mail déjà utilisé (409)', async () => {
     await registerUser();
-    const res = await request(app)
-      .post('/api/auth/register')
-      .send({ email: 'alice@example.com', password: 'password123', displayName: 'A' });
+    const res = await request(app).post('/api/auth/register').send({
+      email: 'alice@example.com',
+      password: 'password123',
+      displayName: 'A',
+    });
     expect(res.status).toBe(409);
   });
 
@@ -139,11 +141,21 @@ describe('Validation des relations', () => {
     const parent = await request(app)
       .post(`/api/trees/${treeId}/persons`)
       .set(auth(token))
-      .send({ firstName: 'Paul', lastName: 'A', gender: 'MALE', birthDate: '1950-01-01' });
+      .send({
+        firstName: 'Paul',
+        lastName: 'A',
+        gender: 'MALE',
+        birthDate: '1950-01-01',
+      });
     const child = await request(app)
       .post(`/api/trees/${treeId}/persons`)
       .set(auth(token))
-      .send({ firstName: 'Léa', lastName: 'A', gender: 'FEMALE', birthDate: '1980-01-01' });
+      .send({
+        firstName: 'Léa',
+        lastName: 'A',
+        gender: 'FEMALE',
+        birthDate: '1980-01-01',
+      });
 
     const self = await request(app)
       .post(`/api/trees/${treeId}/relations`)
@@ -171,8 +183,22 @@ describe('Import atomique', () => {
 
     const payload = {
       persons: [
-        { id: 'x', firstName: 'Anna', lastName: 'B', gender: 'FEMALE', isPrivate: false, photos: [] },
-        { id: 'y', firstName: 'Marc', lastName: 'B', gender: 'MALE', isPrivate: false, photos: [] },
+        {
+          id: 'x',
+          firstName: 'Anna',
+          lastName: 'B',
+          gender: 'FEMALE',
+          isPrivate: false,
+          photos: [],
+        },
+        {
+          id: 'y',
+          firstName: 'Marc',
+          lastName: 'B',
+          gender: 'MALE',
+          isPrivate: false,
+          photos: [],
+        },
       ],
       relations: [{ id: 'r1', type: 'SPOUSE', from: 'x', to: 'y' }],
     };

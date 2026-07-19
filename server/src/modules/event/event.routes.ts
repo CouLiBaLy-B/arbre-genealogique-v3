@@ -44,7 +44,10 @@ eventRouter.delete(
   '/:id',
   asyncHandler(async (req, res) => {
     const event = await prisma.familyEvent.findFirst({
-      where: { id: req.params.id as string, treeId: req.params.treeId as string },
+      where: {
+        id: req.params.id as string,
+        treeId: req.params.treeId as string,
+      },
     });
     if (!event) {
       throw notFound('Événement introuvable.', 'EVENT_NOT_FOUND');

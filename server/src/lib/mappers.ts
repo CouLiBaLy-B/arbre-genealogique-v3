@@ -46,8 +46,7 @@ export const toRelation = (row: PrismaRelation): Relation => ({
   from: row.from,
   to: row.to,
   parentRelationType: undef(row.parentRelationType) as
-    | ParentRelationType
-    | undefined,
+    ParentRelationType | undefined,
   marriageDate: undef(row.marriageDate),
   divorceDate: undef(row.divorceDate),
   unionStatus: undef(row.unionStatus) as UnionStatus | undefined,

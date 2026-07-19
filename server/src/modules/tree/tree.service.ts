@@ -56,7 +56,10 @@ export async function deleteTree(treeId: string): Promise<void> {
 
 export async function getGraph(treeId: string): Promise<GenealogyGraph> {
   const [persons, relations, events] = await Promise.all([
-    prisma.person.findMany({ where: { treeId }, orderBy: { createdAt: 'asc' } }),
+    prisma.person.findMany({
+      where: { treeId },
+      orderBy: { createdAt: 'asc' },
+    }),
     prisma.relation.findMany({ where: { treeId } }),
     prisma.familyEvent.findMany({ where: { treeId } }),
   ]);

@@ -24,5 +24,7 @@ export const forbidden = (message = 'Accès interdit.', code?: string) =>
 export const conflict = (message = 'Conflit.', code?: string) =>
   new HttpError(409, message, code);
 
-export const unprocessable = (message = 'Règle métier violée.', code?: string) =>
-  new HttpError(422, message, code);
+export const unprocessable = (
+  message = 'Règle métier violée.',
+  code?: string,
+) => new HttpError(422, message, code);

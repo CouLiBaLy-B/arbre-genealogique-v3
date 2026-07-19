@@ -20,7 +20,6 @@ if (!parsed.success) {
   const message = parsed.error.issues
     .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
     .join('\n');
-  // eslint-disable-next-line no-console
   console.error(`Configuration d'environnement invalide :\n${message}`);
   process.exit(1);
 }
